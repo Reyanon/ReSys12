@@ -188,7 +188,7 @@ void rs12_menu_selftest(void);
 
 // Start screen game select: tabs by support tier, SELECT filter (Playable/All/Favorites), Square favorite, START (or PS)
 // options (Display, Controls, Refresh ROM list), Triangle About; a newer release is offered once (Update / Close / Skip).
-// The cursor starts on the last game. Returns the picked set name, or NULL when *quit becomes set (exit request)
+// The cursor starts on the last game. Returns the picked set name, or NULL when *quit becomes set (exit request) or Exit is chosen in the options
 const char *rs12_game_select(const char *initial_set, const char *rom_dir, volatile int *quit);
 
 #endif

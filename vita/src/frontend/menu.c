@@ -970,9 +970,9 @@ static int s_mt_wait_up; // the finger that left the touch layout editor: not a 
 enum { M_RESUME, M_RESET, M_SERVICE, M_STATES, M_DISPLAY, M_CONTROLS, M_GAME_SAVE, M_GAME_DEL, M_ABOUT, M_SELECT_GAME, M_EXIT,
 	M_BACK, M_REFRESH, M_COUNT };
 #define GROUP_GAP 10
-// game list options (START in the list): no game. Only Display / Controls / Refresh / Back, global settings only
+// game list options (START in the list): no game. Only Display / Controls / Refresh / About / Exit, global settings only
 static int s_list_mode;
-// main menu rows -> items (Delete only if per-game settings exist, else Save only. Back only in list options)
+// main menu rows -> items (Delete only if per-game settings exist, else Save only. Exit ends the list options)
 static int main_list(int *k)
 {
 	int n = 0;
@@ -981,7 +981,8 @@ static int main_list(int *k)
 		k[n++] = M_CONTROLS;
 		k[n++] = M_REFRESH;
 		k[n++] = M_ABOUT;
-		k[n++] = M_BACK;
+		k[n++] = M_EXIT; // (owner, as in ReST-V and ReBOX: the app can be closed from the list's options; no Back row:
+		                 // START and the back button close them)
 		return n;
 	}
 	for (int m = 0; m < M_BACK; m++) {
@@ -4823,6 +4824,13 @@ const char *rs12_game_select(const char *initial_set, const char *rom_dir, volat
 				s_list_mode = 0;
 				s_page = PAGE_MAIN;
 				ui_clear(c);
+			}
+			if (mr == RS12_MENU_EXIT) { // (Exit in the list's options: no game, main closes the app)
+				RS12_LOG("list: exit from the options");
+				focus_off();
+				ui_hide(c);
+				rs12_video_strips(NULL, 0, 0, 0);
+				return NULL;
 			}
 			if (mr == RS12_MENU_REFRESH) { // ROMs copied while the app runs
 				const char *cur = n ? s_gl[idx[sel]]->name : NULL;

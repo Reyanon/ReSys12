@@ -226,6 +226,7 @@ Files written by the emulator:
 | Options (Display, Controls) | START, or the settings button |
 | Search | Triangle (again: the whole list) |
 | About | in the Options, or the About button in the footer |
+| Close the app | Exit in the Options |
 
 The game list and the menus also work by touch: tap a row to select it and tap it again to start the game or confirm,
 drag or flick to scroll, and tap the footer buttons.
